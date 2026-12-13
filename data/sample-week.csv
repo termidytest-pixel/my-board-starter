@@ -1,0 +1,156 @@
+id,type,title,category,status,due,done_at,deleted
+t-0101,task,Book the team retro room,Work,done,2026-12-06,2026-12-07,false
+t-0102,task,Update the on-call runbook,Work,done,2026-12-14,2026-12-13,false
+t-0103,task,Answer the team survey,Work,done,2026-12-14,2026-12-13,false
+t-0104,task,Write the release notes,Work,done,12/08/2026,12/08/2026,false
+t-0105,task,Call the landlord,Home,todo,2026-12-08,,false
+t-0106,task,Try the new terminal shortcut,Learning,done,2026-12-10,2026-12-09,false
+t-0107,task,Update the on-call runbook,Work,done,2026-12-05,2026-12-07,false
+t-0108,task,Water the plants,Home,todo,12/10/2026,,false
+t-0109,task,Take notes on the JavaScript chapter,Learning,done,2026-12-10,2026-12-11,false
+t-0110,task,Back up the laptop,Home,done,2026-12-07,2026-12-07,false
+t-0111,task,Call the landlord,Home,done,2026-12-09,2026-12-09,false
+t-0112,task,Call the landlord,Home,todo,12/09/2026,,false
+t-0113,task,Practise five SQL queries,Learning,done,2026-12-08,2026-12-08,false
+t-0114,task,Review pull request #19,Work,todo,2026-12-07,,false
+t-0115,task,Plan the next sprint,Work,done,2026-12-10,2026-12-11,false
+t-0116,task,Read one article on accessibility,Learning,todo,12/12/2026,,false
+t-0117,task,Prepare the sprint demo,Work,todo,2026-12-09,,false
+t-0118,task,Practise five SQL queries,Learning,done,2026-12-07,2026-12-07,false
+t-0119,task,Read one article on accessibility,Learning,done,2026-12-13,2026-12-12,false
+t-0120,task,Review pull request #11,Work,done,12/15/2026,12/13/2026,false
+t-0121,task,Finish the course quiz,Learning,done,2026-12-13,2026-12-13,false
+t-0122,task,Call the landlord,Home,todo,2026-12-09,,false
+t-0123,task,Fix the flaky login test,Work,done,2026-12-13,2026-12-13,false
+t-0124,task,Read the git chapter,Learning,done,12/06/2026,12/07/2026,false
+t-0102,task,Update the on-call runbook,Work,done,12/14/2026,12/13/2026,false
+t-0125,task,Answer the team survey,Work,done,2026-12-11,2026-12-11,false
+t-0126,task,Prepare the sprint demo,Work,done,2026-12-06,2026-12-07,false
+t-0127,task,Call the landlord,Home,done,12/07/2026,12/07/2026,true
+t-0128,task,Read the git chapter,Learning,todo,2026-12-08,,true
+t-0129,task,Order printer ink,Home,done,2026-12-11,2026-12-11,false
+t-0130,task,Take notes on the JavaScript chapter,Learning,done,2026-12-15,2026-12-13,false
+t-0131,task,Fix the flaky login test,Work,done,12/07/2026,12/07/2026,false
+t-0132,task,Write the release notes,Work,done,2026-12-06,2026-12-07,false
+t-0133,task,Book the team retro room,Work,done,2026-12-10,2026-12-09,false
+t-0134,task,Sort the photo folder,Home,done,2026-12-15,2026-12-13,false
+t-0135,task,Finish the course quiz,Learning,todo,12/10/2026,,false
+t-0136,task,Finish the course quiz,Learning,todo,2026-12-08,,false
+t-0137,task,Watch the CSS grid video,Learning,done,2026-12-10,2026-12-09,false
+t-0138,task,Practise five SQL queries,Learning,done,2026-12-08,2026-12-09,false
+t-0139,task,Water the plants,Home,todo,12/09/2026,,false
+t-0140,task,Order printer ink,Home,done,2026-12-12,2026-12-11,false
+t-0141,task,Update my CV,Home,done,2026-12-09,2026-12-09,false
+t-0142,task,Practise five SQL queries,Learning,todo,2026-12-09,,false
+t-0143,task,Practise five SQL queries,Learning,done,12/16/2026,12/13/2026,false
+t-0144,task,Update the on-call runbook,Work,done,2026-12-12,2026-12-11,false
+t-0145,task,Try the new terminal shortcut,Learning,done,2026-12-14,2026-12-13,false
+t-0146,task,Water the plants,Home,done,2026-12-10,2026-12-09,false
+t-0147,task,Answer the team survey,Work,done,12/09/2026,12/09/2026,false
+t-0148,task,Back up the laptop,Home,done,2026-12-09,2026-12-08,true
+t-0149,task,Try the new terminal shortcut,Learning,todo,2026-12-09,,false
+t-0150,task,Practise five SQL queries,Learning,done,2026-12-16,2026-12-13,false
+t-0151,task,Water the plants,Home,done,12/09/2026,12/10/2026,false
+t-0152,task,Write the release notes,Work,todo,2026-12-16,,false
+t-0153,task,Try the new terminal shortcut,Learning,todo,2026-12-11,,false
+t-0154,task,Update my CV,Home,todo,2026-12-16,,false
+t-0155,task,Answer the team survey,Work,todo,12/11/2026,,false
+t-0156,task,Practise five SQL queries,Learning,todo,2026-12-17,,false
+t-0157,task,Order printer ink,Home,done,2026-12-17,2026-12-13,false
+t-0158,task,Back up the laptop,Home,todo,2026-12-08,,false
+t-0159,task,Update my CV,Home,done,12/10/2026,12/11/2026,false
+t-0160,task,Try the new terminal shortcut,Learning,todo,2026-12-12,,false
+t-0161,task,Finish the course quiz,Learning,todo,2026-12-17,,false
+t-0162,task,Call the landlord,Home,todo,2026-12-10,,false
+t-0163,task,Pay the internet bill,Home,done,12/10/2026,12/10/2026,false
+t-0164,task,Sort the photo folder,Home,done,2026-12-15,2026-12-13,false
+t-0165,task,Sort the photo folder,Home,done,2026-12-10,2026-12-10,false
+t-0166,task,Read the git chapter,Learning,todo,2026-12-13,,false
+t-0167,task,Plan the next sprint,Work,done,12/13/2026,12/12/2026,false
+t-0168,task,Read one article on accessibility,Learning,done,2026-12-10,2026-12-11,false
+t-0169,task,Read one article on accessibility,Learning,done,2026-12-15,2026-12-13,false
+t-0170,task,Renew the domain,Home,done,2026-12-17,2026-12-13,false
+t-0171,task,Plan the next sprint,Work,todo,12/15/2026,,false
+t-0172,task,Call the landlord,Home,done,2026-12-11,2026-12-11,false
+t-0173,task,Order printer ink,Home,todo,2026-12-14,,false
+t-0174,task,Order printer ink,Home,done,2026-12-18,2026-12-13,false
+t-0175,task,Write the release notes,Work,done,12/10/2026,12/10/2026,false
+t-0176,task,Update the on-call runbook,Work,done,2026-12-10,2026-12-11,false
+t-0177,task,Plan the next sprint,Work,done,2026-12-09,2026-12-09,false
+t-0178,task,Pay the internet bill,Home,done,2026-12-16,2026-12-13,false
+t-0179,task,Watch the CSS grid video,Learning,done,12/13/2026,12/12/2026,false
+t-0180,task,Write the release notes,Work,done,2026-12-11,2026-12-11,false
+t-0181,task,Practise five SQL queries,Learning,done,2026-12-16,2026-12-13,false
+t-0182,task,Pay the internet bill,Home,todo,2026-12-18,,false
+t-0183,task,Renew the domain,Home,todo,12/10/2026,,false
+t-0184,task,Take notes on the JavaScript chapter,Learning,done,2026-12-10,2026-12-10,false
+t-0185,task,Try the new terminal shortcut,Learning,todo,2026-12-18,,false
+t-0186,task,Water the plants,Home,todo,2026-12-14,,false
+t-0187,task,Finish the course quiz,Learning,done,12/11/2026,12/11/2026,false
+t-0188,task,Write the release notes,Work,done,2026-12-12,2026-12-12,false
+t-0189,task,Renew the domain,Home,done,2026-12-12,2026-12-13,false
+t-0190,task,Water the plants,Home,done,2026-12-11,2026-12-10,false
+t-0191,task,Watch the CSS grid video,Learning,done,12/19/2026,12/13/2026,false
+t-0192,task,Read the git chapter,Learning,todo,2026-12-11,,false
+t-0193,task,Pay the internet bill,Home,todo,2026-12-11,,false
+t-0194,task,Try the new terminal shortcut,Learning,done,2026-12-17,2026-12-13,false
+t-0195,task,Finish the course quiz,Learning,todo,12/10/2026,,false
+t-0196,task,Read the git chapter,Learning,done,2026-12-14,2026-12-13,false
+t-0197,task,Book the team retro room,Work,done,2026-12-12,2026-12-12,false
+t-0198,task,Watch the CSS grid video,Learning,todo,2026-12-11,,true
+t-0199,task,Order printer ink,Home,done,12/11/2026,12/11/2026,false
+t-0200,task,Pay the internet bill,Home,done,2026-12-19,2026-12-13,true
+t-0201,task,Pay the internet bill,Home,done,2026-12-19,2026-12-13,false
+t-0202,task,Order printer ink,Home,done,2026-12-11,2026-12-11,false
+t-0203,task,Read the git chapter,Learning,done,12/13/2026,12/13/2026,true
+t-0204,task,Take notes on the JavaScript chapter,Learning,done,2026-12-12,2026-12-13,false
+t-0205,task,Water the plants,Home,done,2026-12-17,2026-12-13,false
+t-0206,task,Order printer ink,Home,todo,2026-12-13,,false
+t-0207,task,Plan the next sprint,Work,done,12/15/2026,12/13/2026,false
+t-0208,task,Back up the laptop,Home,done,2026-12-12,2026-12-13,false
+t-0209,task,Read the git chapter,Learning,done,2026-12-19,2026-12-13,false
+t-0210,task,Watch the CSS grid video,Learning,todo,2026-12-13,,true
+t-0211,task,Water the plants,Home,done,12/14/2026,12/13/2026,false
+t-0212,task,Answer the team survey,Work,todo,2026-12-18,,false
+t-0213,task,Finish the course quiz,Learning,done,2026-12-12,2026-12-13,false
+t-0214,task,Watch the CSS grid video,Learning,done,2026-12-14,2026-12-13,false
+t-0215,task,Call the landlord,Home,todo,12/18/2026,,false
+t-0216,task,Reply to the vendor email,Work,done,2026-12-13,2026-12-12,false
+t-0217,task,Update my CV,Home,done,2026-12-20,2026-12-13,false
+t-0218,task,Practise five SQL queries,Learning,todo,2026-12-15,,false
+t-0219,task,Review pull request #78,Work,done,12/11/2026,12/12/2026,false
+t-0220,task,Back up the laptop,Home,todo,2026-12-15,,false
+t-0221,task,Sort the photo folder,Home,done,2026-12-14,2026-12-13,false
+t-0222,task,Call the landlord,Home,todo,2026-12-13,,false
+t-0223,task,Clean up old branches,Work,done,12/14/2026,12/13/2026,false
+t-0224,task,Finish the course quiz,Learning,done,2026-12-13,2026-12-13,false
+t-0225,task,Review pull request #83,Work,todo,2026-12-20,,false
+t-0226,task,Watch the CSS grid video,Learning,done,2026-12-12,2026-12-12,false
+t-0227,task,Update the on-call runbook,Work,done,12/12/2026,12/12/2026,false
+t-0228,task,Write the release notes,Work,todo,2026-12-14,,false
+t-0229,task,Order printer ink,Home,done,2026-12-20,2026-12-13,false
+t-0230,task,Back up the laptop,Home,done,2026-12-15,2026-12-13,false
+t-0231,task,Sort the photo folder,Home,done,12/13/2026,12/13/2026,false
+h-water,habit,Water,,done,2026-12-07,2026-12-07,false
+h-water,habit,Water,,done,2026-12-08,2026-12-08,false
+h-water,habit,Water,,done,2026-12-09,2026-12-09,false
+h-water,habit,Water,,done,2026-12-10,2026-12-10,false
+h-water,habit,Water,,done,2026-12-11,2026-12-11,false
+h-water,habit,Water,,done,2026-12-12,2026-12-12,false
+h-water,habit,Water,,done,2026-12-13,2026-12-13,false
+h-walk,habit,Walk,,done,2026-12-07,2026-12-07,false
+h-walk,habit,Walk,,done,2026-12-10,2026-12-10,false
+h-walk,habit,Walk,,done,2026-12-12,2026-12-12,false
+h-walk,habit,Walk,,done,2026-12-13,2026-12-13,false
+h-read,habit,Read,,done,2026-12-07,2026-12-07,false
+h-read,habit,Read,,done,2026-12-08,2026-12-08,false
+h-read,habit,Read,,done,2026-12-09,2026-12-09,false
+h-read,habit,Read,,done,2026-12-12,2026-12-12,false
+h-read,habit,Read,,done,2026-12-13,2026-12-13,false
+h-sleep,habit,Sleep,,done,2026-12-07,2026-12-07,false
+h-sleep,habit,Sleep,,done,2026-12-08,2026-12-08,false
+h-sleep,habit,Sleep,,done,2026-12-09,2026-12-09,false
+h-sleep,habit,Sleep,,done,2026-12-10,2026-12-10,false
+h-sleep,habit,Sleep,,done,2026-12-11,2026-12-11,false
+h-sleep,habit,Sleep,,done,2026-12-12,2026-12-12,false
+h-sleep,habit,Sleep,,done,2026-12-13,2026-12-13,false
