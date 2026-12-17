@@ -1,0 +1,560 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>My Board colour playground</title>
+<style>
+  /* ---------- playground chrome ---------- */
+  * { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; }
+  body {
+    display: grid;
+    grid-template-columns: 330px 1fr;
+    background: #111418;
+    color: #e6e8eb;
+    font: 14px/1.4 system-ui, -apple-system, "Segoe UI", sans-serif;
+  }
+  .mono { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
+  aside {
+    height: 100vh;
+    overflow-y: auto;
+    padding: 18px 18px 28px;
+    background: #171b20;
+    border-right: 1px solid #262c33;
+  }
+  aside h1 { margin: 0 0 4px; font-size: 16px; }
+  aside .lede { margin: 0 0 16px; color: #8d96a0; font-size: 13px; }
+  aside h3 {
+    margin: 18px 0 8px;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: #8d96a0;
+  }
+  .presets { display: flex; flex-wrap: wrap; gap: 6px; }
+  .presets button {
+    padding: 5px 10px;
+    font: inherit;
+    font-size: 13px;
+    color: #e6e8eb;
+    background: #20262d;
+    border: 1px solid #2f3740;
+    border-radius: 999px;
+    cursor: pointer;
+  }
+  .presets button:hover { border-color: #56616d; }
+  .presets button.active { border-color: #7cc4c4; background: #1f3436; }
+  .presets .sw { display: inline-block; width: 9px; height: 9px; margin-right: 6px; border-radius: 50%; vertical-align: 0; }
+  .colour {
+    display: grid;
+    grid-template-columns: 34px 1fr 74px;
+    align-items: center;
+    gap: 8px;
+    padding: 4px 0;
+  }
+  .colour input[type="color"] {
+    width: 34px; height: 26px; padding: 0;
+    border: 1px solid #2f3740; border-radius: 6px; background: none; cursor: pointer;
+  }
+  .colour input[type="color"]::-webkit-color-swatch-wrapper { padding: 2px; }
+  .colour input[type="color"]::-webkit-color-swatch { border: none; border-radius: 4px; }
+  .colour label { font-size: 13px; }
+  .colour label small { display: block; color: #6f7883; font-size: 11px; }
+  .colour input[type="text"] {
+    width: 74px; padding: 4px 6px;
+    font: 12px ui-monospace, SFMono-Regular, Menlo, monospace;
+    color: #e6e8eb; background: #111418;
+    border: 1px solid #2f3740; border-radius: 5px;
+  }
+  .colour.changed input[type="color"] { border-color: #7cc4c4; box-shadow: 0 0 0 1px #7cc4c4; }
+  .slider { display: grid; grid-template-columns: 1fr 44px; gap: 8px; align-items: center; }
+  .slider input { width: 100%; accent-color: #7cc4c4; }
+  .slider output { text-align: right; font-size: 12px; color: #8d96a0; }
+  .slider-label { font-size: 13px; margin-bottom: 2px; }
+  .reset {
+    margin-top: 18px; width: 100%; padding: 7px;
+    font: inherit; color: #c9ced4; background: none;
+    border: 1px dashed #3a434d; border-radius: 6px; cursor: pointer;
+  }
+  .reset:hover { border-color: #7cc4c4; }
+
+  main {
+    height: 100vh;
+    display: grid;
+    grid-template-rows: auto 1fr auto;
+    min-width: 0;
+  }
+  .toolbar {
+    display: flex; align-items: center; gap: 16px;
+    padding: 10px 18px; border-bottom: 1px solid #262c33; background: #14181c;
+    font-size: 13px; color: #8d96a0;
+  }
+  .toolbar label { display: inline-flex; align-items: center; gap: 6px; cursor: pointer; }
+  .stage { overflow: auto; }
+
+  .bottom { display: grid; grid-template-columns: 300px 1fr; border-top: 1px solid #262c33; background: #14181c; }
+  .contrast { padding: 12px 18px; border-right: 1px solid #262c33; }
+  .contrast h3, .prompt-box h3 {
+    margin: 0 0 8px; font-size: 11px; font-weight: 700; letter-spacing: 0.08em;
+    text-transform: uppercase; color: #8d96a0;
+  }
+  .contrast ul { list-style: none; margin: 0; padding: 0; }
+  .contrast li { display: flex; align-items: center; gap: 8px; padding: 2px 0; font-size: 12px; }
+  .contrast .chip { width: 26px; height: 16px; border-radius: 4px; font-size: 10px; font-weight: 700; display: grid; place-items: center; }
+  .contrast .ratio { margin-left: auto; font-family: ui-monospace, Menlo, monospace; }
+  .contrast .badge { width: 34px; text-align: center; font-size: 10px; font-weight: 700; padding: 1px 0; border-radius: 4px; }
+  .badge.pass { background: #1d3b2a; color: #8be0a8; }
+  .badge.dim { background: #3d3418; color: #f0cf6a; }
+  .badge.fail { background: #45201f; color: #ff9b94; }
+  .prompt-box { padding: 12px 18px; position: relative; min-width: 0; }
+  #prompt {
+    margin: 0; max-height: 170px; overflow: auto; white-space: pre-wrap;
+    font: 12.5px/1.5 ui-monospace, SFMono-Regular, Menlo, monospace; color: #d3d8dd;
+  }
+  #copy {
+    position: absolute; top: 8px; right: 18px;
+    padding: 5px 12px; font: inherit; font-size: 12px; font-weight: 600;
+    color: #111418; background: #7cc4c4; border: none; border-radius: 6px; cursor: pointer;
+  }
+
+  /* ---------- the board preview (copied from style.css, colours as variables) ---------- */
+  .board-preview {
+    min-height: 100%;
+    font-family: "DejaVu Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+    line-height: 1.45;
+    background: radial-gradient(1200px 500px at 50% -200px, var(--glow) 0%, transparent 70%), var(--navy);
+    color: var(--cream);
+    -webkit-font-smoothing: antialiased;
+    accent-color: var(--teal);
+  }
+  .board-preview .board { max-width: 760px; margin: 0 auto; padding: 32px 16px 56px; transition: max-width 0.2s; }
+  .board-preview.phone .board { max-width: 390px; padding: 20px 12px 40px; }
+  .board-preview header { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 20px; }
+  .board-preview h1 { margin: 0; font-size: 28px; font-weight: 700; letter-spacing: -0.02em; }
+  .board-preview h2 { display: flex; align-items: center; margin: 0 0 14px; font-size: 17px; font-weight: 700; letter-spacing: -0.01em; }
+  .board-preview h2 .count { margin-left: 8px; padding: 1px 9px; font-size: 12px; font-weight: 600; color: var(--seafoam); background: var(--teal-18); border-radius: 999px; }
+  .board-preview .summary { margin: 0; padding: 6px 12px; font-size: 14px; color: var(--muted); background: var(--panel); border: 1px solid var(--border); border-radius: 999px; white-space: nowrap; }
+  .board-preview .summary strong { color: var(--seafoam); }
+  .board-preview .panel { background: var(--panel); border: 1px solid var(--border); border-radius: 12px; padding: 20px; margin-bottom: 20px; box-shadow: 0 1px 0 rgba(255,255,255,0.03) inset, 0 8px 24px rgba(5,10,20,0.35); }
+  .board-preview input, .board-preview select, .board-preview button {
+    font: inherit; font-size: 15px; height: 38px; padding: 6px 10px;
+    border: 1px solid var(--border); border-radius: 8px; background: var(--field); color: var(--cream);
+  }
+  .board-preview input::placeholder { color: var(--faint); }
+  .board-preview input:hover, .board-preview select:hover { border-color: var(--input-hover); }
+  .board-preview input:focus-visible, .board-preview select:focus-visible { outline: none; border-color: var(--teal); box-shadow: 0 0 0 3px var(--teal-35); }
+  .board-preview input.fake-focus { border-color: var(--teal); box-shadow: 0 0 0 3px var(--teal-35); }
+  .board-preview button { padding: 6px 16px; background: var(--seafoam); color: var(--navy); border-color: var(--seafoam); font-weight: 600; cursor: pointer; }
+  .board-preview button:hover { background: var(--button-hover); }
+  .board-preview input[type="checkbox"] { width: 18px; height: 18px; margin: 0; padding: 0; flex-shrink: 0; }
+  .board-preview .add-row { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; padding-bottom: 16px; border-bottom: 1px solid var(--line); }
+  .board-preview .add-row .t { flex: 1 1 220px; min-width: 0; }
+  .board-preview .add-row .d { flex: 0 0 156px; }
+  .board-preview .add-row select { flex: 0 0 124px; }
+  .board-preview .search { width: 100%; margin-bottom: 10px; }
+  .board-preview .filters { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+  .board-preview .sort-by { display: inline-flex; align-items: center; gap: 6px; font-size: 14px; color: var(--muted); }
+  .board-preview .import { display: inline-flex; align-items: center; height: 38px; padding: 0 12px; font-size: 14px; font-weight: 600; color: var(--seafoam); border: 1px dashed var(--border); border-radius: 8px; cursor: pointer; }
+  .board-preview .import:hover { border-color: var(--teal); background: var(--teal-12); }
+  .board-preview ul { list-style: none; margin: 14px 0 0; padding: 0; }
+  .board-preview .task { display: flex; align-items: center; gap: 12px; padding: 10px; border-radius: 8px; border-bottom: 1px solid var(--line); }
+  .board-preview .task:last-child { border-bottom: none; }
+  .board-preview .task:hover, .board-preview .task.hovered { background: var(--hover); }
+  .board-preview .task .title { flex: 1; min-width: 0; }
+  .board-preview .task .category { font-size: 12px; font-weight: 600; color: var(--seafoam); background: var(--teal-18); border: 1px solid var(--teal-60); border-radius: 999px; padding: 2px 10px; white-space: nowrap; }
+  .board-preview .task .due { font-size: 13px; color: var(--muted); width: 56px; text-align: right; white-space: nowrap; }
+  .board-preview .task.overdue { box-shadow: inset 3px 0 0 var(--overdue); }
+  .board-preview .task.overdue .title, .board-preview .task.overdue .due { color: var(--overdue); }
+  .board-preview .task.overdue .due { font-weight: 600; }
+  .board-preview .task.done .title { text-decoration: line-through; color: var(--faint); }
+  .board-preview .task.done .category { opacity: 0.55; }
+  .board-preview .task .delete { width: 28px; height: 28px; padding: 0; background: none; border: none; border-radius: 6px; color: var(--faint); font-size: 18px; line-height: 1; opacity: 0.6; }
+  .board-preview .task:hover .delete, .board-preview .task.hovered .delete { opacity: 1; }
+  .board-preview .task .delete:hover { color: var(--overdue); background: var(--overdue-12); }
+  .board-preview .habit { display: flex; align-items: center; gap: 12px; padding: 8px 10px; border-radius: 8px; }
+  .board-preview .habit:hover { background: var(--hover); }
+  .board-preview .habit .name { width: 72px; font-weight: 600; }
+  .board-preview .habit .days { display: flex; gap: 8px; }
+  .board-preview .habit .days input { width: 20px; height: 20px; }
+  .board-preview .habit .streak { margin-left: auto; font-size: 13px; color: var(--muted); white-space: nowrap; }
+  .board-preview .hint { margin: -8px 0 12px; font-size: 13px; color: var(--muted); }
+  .board-preview.phone .add-row .t { flex-basis: 100%; }
+  .board-preview.phone .add-row .d, .board-preview.phone .add-row select { flex: 1 1 120px; }
+  .board-preview.phone .add-row button { flex: 1 1 100%; }
+  .board-preview.phone .task { gap: 8px; padding: 10px 6px; }
+  .board-preview.phone .habit { gap: 8px; padding: 8px 6px; }
+  .board-preview.phone .habit .days { gap: 5px; }
+</style>
+</head>
+<body>
+
+<aside>
+  <h1>Board colours</h1>
+  <p class="lede">Pick a preset or change any colour. The board on the right updates as you go; copy the prompt at the bottom back into Claude.</p>
+
+  <h3>Presets</h3>
+  <div class="presets" id="presets"></div>
+
+  <h3>Shift every hue</h3>
+  <div class="slider-label">Rotates all colours except overdue red</div>
+  <div class="slider">
+    <input type="range" id="hue" min="-180" max="180" value="0">
+    <output id="hue-out">0°</output>
+  </div>
+
+  <div id="groups"></div>
+
+  <button class="reset" id="reset">Back to the current theme</button>
+</aside>
+
+<main>
+  <div class="toolbar">
+    <label><input type="checkbox" id="phone"> Phone width</label>
+    <label><input type="checkbox" id="states" checked> Show hover and focus states</label>
+  </div>
+
+  <div class="stage">
+    <div class="board-preview" id="preview">
+      <div class="board">
+        <header>
+          <h1>My Board</h1>
+          <p class="summary">Done today: <strong>2</strong></p>
+        </header>
+
+        <section class="panel">
+          <h2>Tasks <span class="count">3</span></h2>
+          <div class="add-row">
+            <input class="t" placeholder="New task" id="fake-input">
+            <input class="d" type="date">
+            <select><option>Home</option></select>
+            <button type="button">Add to board</button>
+          </div>
+          <input class="search" type="search" placeholder="Search tasks">
+          <div class="filters">
+            <select><option>All categories</option></select>
+            <label class="sort-by">Sort by <select><option>Due date</option></select></label>
+            <span class="import">Import CSV</span>
+          </div>
+          <ul>
+            <li class="task overdue"><input type="checkbox"><span class="title">Pay the electricity bill</span><span class="category">Home</span><span class="due">8 Dec</span><button class="delete" type="button">×</button></li>
+            <li class="task" id="fake-hover"><input type="checkbox"><span class="title">Back up the laptop</span><span class="category">Work</span><span class="due">Today</span><button class="delete" type="button">×</button></li>
+            <li class="task"><input type="checkbox"><span class="title">Book a dentist appointment</span><span class="category">Health</span><span class="due">14 Dec</span><button class="delete" type="button">×</button></li>
+            <li class="task done"><input type="checkbox" checked><span class="title">Water the plants</span><span class="category">Home</span><span class="due">9 Dec</span><button class="delete" type="button">×</button></li>
+          </ul>
+        </section>
+
+        <section class="panel">
+          <h2>Habits</h2>
+          <p class="hint">The last 7 days, today on the right.</p>
+          <ul style="margin-top:0">
+            <li class="habit"><span class="name">Walk</span><span class="days"><input type="checkbox" checked><input type="checkbox" checked><input type="checkbox"><input type="checkbox" checked><input type="checkbox" checked><input type="checkbox" checked><input type="checkbox" checked></span><span class="streak">4-day streak</span></li>
+            <li class="habit"><span class="name">Read</span><span class="days"><input type="checkbox"><input type="checkbox" checked><input type="checkbox" checked><input type="checkbox"><input type="checkbox"><input type="checkbox" checked><input type="checkbox"></span><span class="streak">0-day streak</span></li>
+            <li class="habit"><span class="name">Stretch</span><span class="days"><input type="checkbox" checked><input type="checkbox" checked><input type="checkbox" checked><input type="checkbox" checked><input type="checkbox" checked><input type="checkbox" checked><input type="checkbox" checked></span><span class="streak">7-day streak</span></li>
+          </ul>
+        </section>
+      </div>
+    </div>
+  </div>
+
+  <div class="bottom">
+    <div class="contrast">
+      <h3>Contrast</h3>
+      <ul id="contrast"></ul>
+    </div>
+    <div class="prompt-box">
+      <h3>Prompt</h3>
+      <button id="copy" type="button">Copy prompt</button>
+      <pre id="prompt"></pre>
+    </div>
+  </div>
+</main>
+
+<script>
+// ---------- data ----------
+const GROUPS = [
+  { name: 'Surfaces', keys: [
+    ['navy', 'Page', 'page background, button text'],
+    ['panel', 'Panel', 'panels and the summary pill'],
+    ['field', 'Field', 'inputs and selects'],
+    ['hover', 'Row hover', 'task and habit rows'],
+  ]},
+  { name: 'Lines', keys: [
+    ['border', 'Border', 'panels and inputs'],
+    ['line', 'Divider', 'between task rows'],
+  ]},
+  { name: 'Accents', keys: [
+    ['teal', 'Accent', 'focus ring, checkboxes, tints'],
+    ['seafoam', 'Highlight', 'button, category pills, counts'],
+  ]},
+  { name: 'Text', keys: [
+    ['cream', 'Text', 'main text'],
+    ['muted', 'Secondary text', 'due dates, hints, streaks'],
+    ['faint', 'Faint text', 'done tasks, placeholders'],
+  ]},
+  { name: 'Status', keys: [
+    ['overdue', 'Overdue', 'late tasks, delete hover'],
+  ]},
+];
+const KEYS = GROUPS.flatMap(g => g.keys.map(k => k[0]));
+const LABEL = Object.fromEntries(GROUPS.flatMap(g => g.keys.map(k => [k[0], k[1]])));
+
+const PRESETS = {
+  'Ocean Depths': { navy: '#1a2332', panel: '#213045', field: '#1c2838', hover: '#263850', border: '#34506a', line: '#2a3c54', teal: '#2d8b8b', seafoam: '#a8dadc', cream: '#f1faee', muted: '#a8c4cc', faint: '#7f95a3', overdue: '#ff8f87' },
+  'Forest floor': { navy: '#17211b', panel: '#1f2d25', field: '#19241e', hover: '#26382d', border: '#355241', line: '#2a3d31', teal: '#4f9a6a', seafoam: '#b5dcb0', cream: '#f2f5e9', muted: '#b3c7b5', faint: '#85998a', overdue: '#ff8f87' },
+  'Dusk plum': { navy: '#1f1a2b', panel: '#2a2339', field: '#221c30', hover: '#332a46', border: '#4a3e63', line: '#372e4c', teal: '#9b6bd1', seafoam: '#d6c2f0', cream: '#f6f1fb', muted: '#c3b6d6', faint: '#8f84a3', overdue: '#ff8f9e' },
+  'Ember': { navy: '#211a17', panel: '#2d231f', field: '#251d1a', hover: '#372b25', border: '#55423a', line: '#3d302a', teal: '#d0773e', seafoam: '#f2c39b', cream: '#fbf3ec', muted: '#d2bfb2', faint: '#9c8a7e', overdue: '#ff7b7b' },
+  'Paper': { navy: '#f4f1ea', panel: '#ffffff', field: '#faf8f4', hover: '#f1ece2', border: '#d8d1c3', line: '#ebe5da', teal: '#2d7a7a', seafoam: '#226363', cream: '#1f2328', muted: '#58616c', faint: '#7d858f', overdue: '#c0392b' },
+};
+const DEFAULTS = PRESETS['Ocean Depths'];
+
+// Hard-coded colours in style.css that were derived from the Ocean Depths variables.
+const HARDCODED = [
+  ['glow', '#22374d', 'the page glow in the body background gradient'],
+  ['inputHover', '#44678a', 'the input and select hover border'],
+  ['buttonHover', '#bfe6e7', 'the button hover background'],
+];
+
+const state = { colors: { ...DEFAULTS }, hue: 0, phone: false, states: true };
+
+// ---------- colour maths ----------
+const hexToRgb = h => { const n = parseInt(h.slice(1), 16); return [n >> 16 & 255, n >> 8 & 255, n & 255]; };
+const rgbToHex = rgb => '#' + rgb.map(v => Math.round(Math.max(0, Math.min(255, v))).toString(16).padStart(2, '0')).join('');
+const mix = (a, b, t) => { const A = hexToRgb(a), B = hexToRgb(b); return rgbToHex(A.map((v, i) => v + (B[i] - v) * t)); };
+const rgba = (h, a) => `rgba(${hexToRgb(h).join(', ')}, ${a})`;
+
+function rgbToHsl([r, g, b]) {
+  r /= 255; g /= 255; b /= 255;
+  const max = Math.max(r, g, b), min = Math.min(r, g, b), l = (max + min) / 2;
+  if (max === min) return [0, 0, l];
+  const d = max - min, s = l > 0.5 ? d / (2 - max - min) : d / (max + min);
+  let h = max === r ? (g - b) / d + (g < b ? 6 : 0) : max === g ? (b - r) / d + 2 : (r - g) / d + 4;
+  return [h * 60, s, l];
+}
+function hslToRgb([h, s, l]) {
+  h = ((h % 360) + 360) % 360 / 360;
+  if (s === 0) return [l * 255, l * 255, l * 255];
+  const q = l < 0.5 ? l * (1 + s) : l + s - l * s, p = 2 * l - q;
+  const f = t => { t = (t + 1) % 1; return t < 1/6 ? p + (q - p) * 6 * t : t < 1/2 ? q : t < 2/3 ? p + (q - p) * (2/3 - t) * 6 : p; };
+  return [f(h + 1/3) * 255, f(h) * 255, f(h - 1/3) * 255];
+}
+const rotate = (h, deg) => { const [H, S, L] = rgbToHsl(hexToRgb(h)); return rgbToHex(hslToRgb([H + deg, S, L])); };
+
+function luminance(h) {
+  return hexToRgb(h).map(v => { v /= 255; return v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4; })
+    .reduce((acc, v, i) => acc + v * [0.2126, 0.7152, 0.0722][i], 0);
+}
+const contrast = (a, b) => { const [x, y] = [luminance(a), luminance(b)].sort((p, q) => q - p); return (x + 0.05) / (y + 0.05); };
+
+// ---------- derived values ----------
+function effective() {
+  const c = {};
+  for (const k of KEYS) c[k] = (state.hue && k !== 'overdue') ? rotate(state.colors[k], state.hue) : state.colors[k];
+  return c;
+}
+function derived(c) {
+  return {
+    glow: mix(c.navy, c.border, 0.35),
+    inputHover: mix(c.border, c.seafoam, 0.2),
+    buttonHover: mix(c.seafoam, c.cream, 0.3),
+  };
+}
+const isLight = c => luminance(c.navy) > 0.4;
+
+// ---------- build controls ----------
+const presetsEl = document.getElementById('presets');
+for (const [name, p] of Object.entries(PRESETS)) {
+  const b = document.createElement('button');
+  b.type = 'button';
+  const sw = document.createElement('span');
+  sw.className = 'sw';
+  sw.style.background = `linear-gradient(135deg, ${p.navy} 50%, ${p.seafoam} 50%)`;
+  b.append(sw, document.createTextNode(name));
+  b.dataset.preset = name;
+  b.addEventListener('click', () => { state.colors = { ...p }; state.hue = 0; updateAll(); });
+  presetsEl.append(b);
+}
+
+const groupsEl = document.getElementById('groups');
+const inputs = {};
+for (const g of GROUPS) {
+  const h = document.createElement('h3');
+  h.textContent = g.name;
+  groupsEl.append(h);
+  for (const [key, label, hint] of g.keys) {
+    const row = document.createElement('div');
+    row.className = 'colour';
+    const picker = document.createElement('input');
+    picker.type = 'color';
+    picker.id = 'c-' + key;
+    const lab = document.createElement('label');
+    lab.htmlFor = picker.id;
+    lab.textContent = label;
+    const small = document.createElement('small');
+    small.textContent = `--${key} · ${hint}`;
+    lab.append(small);
+    const text = document.createElement('input');
+    text.type = 'text';
+    text.spellcheck = false;
+    const set = v => {
+      // Editing one colour bakes in any hue shift, so what you see is what you edit.
+      if (state.hue) { state.colors = effective(); state.hue = 0; }
+      state.colors[key] = v.toLowerCase();
+      updateAll();
+    };
+    picker.addEventListener('input', () => set(picker.value));
+    text.addEventListener('change', () => {
+      let v = text.value.trim();
+      if (!v.startsWith('#')) v = '#' + v;
+      if (/^#[0-9a-f]{3}$/i.test(v)) v = '#' + v.slice(1).split('').map(x => x + x).join('');
+      if (/^#[0-9a-f]{6}$/i.test(v)) set(v); else updateAll();
+    });
+    row.append(picker, lab, text);
+    groupsEl.append(row);
+    inputs[key] = { row, picker, text };
+  }
+}
+
+const hueEl = document.getElementById('hue');
+hueEl.addEventListener('input', () => { state.hue = +hueEl.value; updateAll(); });
+document.getElementById('reset').addEventListener('click', () => { state.colors = { ...DEFAULTS }; state.hue = 0; updateAll(); });
+document.getElementById('phone').addEventListener('change', e => { state.phone = e.target.checked; updateAll(); });
+document.getElementById('states').addEventListener('change', e => { state.states = e.target.checked; updateAll(); });
+
+// ---------- render ----------
+function renderControls(c) {
+  for (const k of KEYS) {
+    inputs[k].picker.value = c[k];
+    if (document.activeElement !== inputs[k].text) inputs[k].text.value = c[k];
+    inputs[k].row.classList.toggle('changed', c[k] !== DEFAULTS[k]);
+  }
+  hueEl.value = state.hue;
+  document.getElementById('hue-out').textContent = state.hue + '°';
+  const match = matchingPreset(c);
+  for (const b of presetsEl.children) b.classList.toggle('active', b.dataset.preset === match);
+}
+
+function renderPreview(c) {
+  const p = document.getElementById('preview');
+  const d = derived(c);
+  for (const k of KEYS) p.style.setProperty('--' + k, c[k]);
+  p.style.setProperty('--glow', d.glow);
+  p.style.setProperty('--input-hover', d.inputHover);
+  p.style.setProperty('--button-hover', d.buttonHover);
+  p.style.setProperty('--teal-12', rgba(c.teal, 0.12));
+  p.style.setProperty('--teal-18', rgba(c.teal, 0.18));
+  p.style.setProperty('--teal-35', rgba(c.teal, 0.35));
+  p.style.setProperty('--teal-60', rgba(c.teal, 0.6));
+  p.style.setProperty('--overdue-12', rgba(c.overdue, 0.12));
+  p.style.colorScheme = isLight(c) ? 'light' : 'dark';
+  p.classList.toggle('phone', state.phone);
+  document.getElementById('fake-hover').classList.toggle('hovered', state.states);
+  document.getElementById('fake-input').classList.toggle('fake-focus', state.states);
+}
+
+function contrastPairs(c) {
+  return [
+    ['Text on page', c.cream, c.navy, 4.5],
+    ['Text on panel', c.cream, c.panel, 4.5],
+    ['Secondary text', c.muted, c.panel, 4.5],
+    ['Faint text', c.faint, c.panel, 3],
+    ['Overdue', c.overdue, c.panel, 4.5],
+    ['Button label', c.navy, c.seafoam, 4.5],
+    ['Category pill', c.seafoam, mix(c.panel, c.teal, 0.18), 4.5],
+    ['Text on row hover', c.cream, c.hover, 4.5],
+  ];
+}
+
+function renderContrast(c) {
+  const ul = document.getElementById('contrast');
+  ul.replaceChildren();
+  for (const [label, fg, bg, need] of contrastPairs(c)) {
+    const r = contrast(fg, bg);
+    const li = document.createElement('li');
+    const chip = document.createElement('span');
+    chip.className = 'chip';
+    chip.style.background = bg; chip.style.color = fg; chip.textContent = 'Aa';
+    const name = document.createElement('span');
+    name.textContent = label;
+    const ratio = document.createElement('span');
+    ratio.className = 'ratio';
+    ratio.textContent = r.toFixed(1) + ':1';
+    const badge = document.createElement('span');
+    const grade = r >= need ? 'pass' : r >= 3 ? 'dim' : 'fail';
+    badge.className = 'badge ' + grade;
+    badge.textContent = grade === 'pass' ? 'OK' : grade === 'dim' ? 'LOW' : 'FAIL';
+    badge.title = `Aim for ${need}:1`;
+    li.append(chip, name, ratio, badge);
+    ul.append(li);
+  }
+}
+
+function matchingPreset(c) {
+  return Object.keys(PRESETS).find(n => KEYS.every(k => PRESETS[n][k] === c[k])) || null;
+}
+
+function updatePrompt(c) {
+  const changed = KEYS.filter(k => c[k] !== DEFAULTS[k]);
+  const out = document.getElementById('prompt');
+  if (!changed.length) {
+    out.textContent = 'These are the board\'s current Ocean Depths colours, so there is nothing to change yet. Pick a preset or change a colour.';
+    return;
+  }
+  const preset = matchingPreset(c);
+  const lines = [];
+  lines.push(`Change the board's colours${preset ? ` to the "${preset}" palette` : ''}. Only colours change: no layout, spacing or behaviour.`);
+  lines.push('');
+  lines.push('1. In style.css, set these variables in :root (keep the variable names):');
+  for (const k of changed) lines.push(`   --${k}: ${c[k]};   /* ${LABEL[k].toLowerCase()}, was ${DEFAULTS[k]} */`);
+  if (preset) lines.push(`   Rename the "Ocean Depths (theme-factory)" comment at the top of :root to "${preset}".`);
+  else lines.push('   Update the "Ocean Depths (theme-factory)" comment at the top of :root to say it is a custom palette.');
+
+  const d = derived(c), dDef = derived(DEFAULTS);
+  const hard = [];
+  HARDCODED.forEach(([k, was, what]) => { if (d[k] !== dDef[k]) hard.push(`   ${was} → ${d[k]}  (${what})`); });
+  if (c.teal !== DEFAULTS.teal) hard.push(`   rgba(45, 139, 139, …) → rgba(${hexToRgb(c.teal).join(', ')}, …), keeping each alpha  (accent tints: counts, pills, focus ring, import hover)`);
+  if (c.overdue !== DEFAULTS.overdue) hard.push(`   rgba(255, 143, 135, 0.12) → ${rgba(c.overdue, 0.12)}  (delete button hover)`);
+  if (hard.length) {
+    lines.push('');
+    lines.push('2. Replace the hard-coded colours in style.css that were derived from the old palette:');
+    lines.push(...hard);
+  }
+  if (isLight(c)) {
+    lines.push('');
+    lines.push(`${hard.length ? 3 : 2}. This is a light palette: change color-scheme: dark to color-scheme: light in :root, and soften the panel shadow (--shadow) so it suits a light page.`);
+  }
+  const weak = contrastPairs(c).filter(([, fg, bg, need]) => contrast(fg, bg) < need)
+    .map(([label, fg, bg]) => `${label.toLowerCase()} (${contrast(fg, bg).toFixed(1)}:1)`);
+  if (weak.length) {
+    lines.push('');
+    lines.push(`Heads-up: these pairs are below the usual contrast target: ${weak.join(', ')}. Keep the colours as given unless I say otherwise.`);
+  }
+  lines.push('');
+  lines.push('Then open tests/tests.html and check every row that was green is still green.');
+  out.textContent = lines.join('\n');
+}
+
+function updateAll() {
+  const c = effective();
+  renderControls(c);
+  renderPreview(c);
+  renderContrast(c);
+  updatePrompt(c);
+}
+
+document.getElementById('copy').addEventListener('click', async e => {
+  const text = document.getElementById('prompt').textContent;
+  try { await navigator.clipboard.writeText(text); }
+  catch {
+    const ta = document.createElement('textarea');
+    ta.value = text; document.body.append(ta); ta.select(); document.execCommand('copy'); ta.remove();
+  }
+  e.target.textContent = 'Copied!';
+  setTimeout(() => { e.target.textContent = 'Copy prompt'; }, 1200);
+});
+
+updateAll();
+</script>
+</body>
+</html>

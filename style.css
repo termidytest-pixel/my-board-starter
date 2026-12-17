@@ -1,35 +1,58 @@
+:root {
+  /* Ocean Depths (theme-factory) */
+  --navy: #1a2332;      /* primary background */
+  --teal: #2d8b8b;      /* accent */
+  --seafoam: #a8dadc;   /* secondary accent */
+  --cream: #f1faee;     /* text and light elements */
+  --panel: #213045;     /* panels, a shade lighter than the page */
+  --border: #34506a;
+  --line: #2a3c54;
+  --muted: #a8c4cc;
+  --faint: #7f95a3;
+  --overdue: #ff8f87;   /* red that stays readable on navy */
+  color-scheme: dark;
+  accent-color: var(--teal);
+}
+
 * { box-sizing: border-box; }
 
 body {
   margin: 0;
-  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
-  background: #f4f5f7;
-  color: #1f2328;
+  font-family: "DejaVu Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  background: var(--navy);
+  color: var(--cream);
 }
 
 #board { max-width: 760px; margin: 0 auto; padding: 24px 16px 48px; }
 
 header { display: flex; align-items: baseline; justify-content: space-between; }
-h1 { margin: 0 0 16px; font-size: 28px; }
+h1 { margin: 0 0 16px; font-size: 28px; font-weight: 700; }
 h2 { margin: 0 0 12px; font-size: 18px; }
-.summary { margin: 0; color: #57606a; }
+h2 .count { margin-left: 6px; font-size: 14px; font-weight: 600; color: var(--muted); }
+.summary { margin: 0; color: var(--muted); }
 
 .panel {
-  background: #fff;
-  border: 1px solid #d0d7de;
+  background: var(--panel);
+  border: 1px solid var(--border);
   border-radius: 10px;
   padding: 16px;
   margin-bottom: 16px;
 }
 
-.add-row { display: flex; gap: 8px; margin-bottom: 10px; }
-.add-row input[name="title"] { width: 280px; flex-shrink: 0; }
+.add-row { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 10px; }
+.add-row input[name="title"] { flex: 1 1 280px; min-width: 0; }
+.add-row button { flex: 1 0 auto; }
 .add-row input[name="due"] { width: 150px; flex-shrink: 0; }
 .add-row select { width: 120px; flex-shrink: 0; }
 
-input, select, button { font: inherit; padding: 6px 8px; border: 1px solid #d0d7de; border-radius: 6px; }
-button { background: #1f6feb; color: #fff; border-color: #1f6feb; cursor: pointer; white-space: nowrap; }
+input, select, button { font: inherit; padding: 6px 8px; border: 1px solid var(--border); border-radius: 6px; background: var(--navy); color: var(--cream); }
+button { background: var(--seafoam); color: var(--navy); border-color: var(--teal); font-weight: 600; cursor: pointer; white-space: nowrap; }
 #search { width: 100%; margin-bottom: 8px; }
+.sort-by { margin-left: 8px; font-size: 14px; color: var(--muted); }
+.import { margin-left: 8px; font-size: 14px; color: var(--seafoam); cursor: pointer; text-decoration: underline; }
+.import input { display: none; }
+.export { margin-left: 8px; padding: 0; border: 0; background: none; font: inherit; font-size: 14px; color: var(--seafoam); cursor: pointer; text-decoration: underline; }
+#import-result { margin: 8px 0 0; }
 
 ul { list-style: none; margin: 0; padding: 0; }
 
@@ -38,16 +61,68 @@ ul { list-style: none; margin: 0; padding: 0; }
   align-items: center;
   gap: 10px;
   padding: 8px 4px;
-  border-bottom: 1px solid #eaeef2;
+  border-bottom: 1px solid var(--line);
 }
 .task .title { flex: 1; }
-.task .category { font-size: 13px; color: #57606a; background: #eaeef2; border-radius: 10px; padding: 2px 8px; }
-.task .due { font-size: 13px; color: #57606a; width: 56px; text-align: right; }
-.task.done .title { text-decoration: line-through; color: #8c959f; }
-.task .delete { background: none; border: none; color: #8c959f; font-size: 18px; padding: 0 4px; }
+.task .category { font-size: 13px; color: var(--seafoam); background: #1f4a52; border: 1px solid var(--teal); border-radius: 10px; padding: 2px 8px; }
+.task .due { font-size: 13px; color: var(--muted); width: 56px; text-align: right; }
+.task.overdue .title, .task.overdue .due { color: var(--overdue); }
+.task.done .title { text-decoration: line-through; color: var(--faint); }
+.task .delete { background: none; border: none; color: var(--faint); font-size: 18px; padding: 0 4px; }
 
 .habit { display: flex; align-items: center; gap: 12px; padding: 6px 4px; }
 .habit .name { width: 70px; }
 .habit .days { display: flex; gap: 6px; }
-.habit .streak { margin-left: auto; font-size: 13px; color: #57606a; }
-.hint { margin: -6px 0 8px; font-size: 13px; color: #57606a; }
+.habit .streak { margin-left: auto; font-size: 13px; color: var(--muted); }
+.hint { margin: -6px 0 8px; font-size: 13px; color: var(--muted); }
+
+/* R15: the "All habits done" card */
+#reward {
+  width: min(500px, calc(100% - 32px));
+  padding: 40px 40px 36px;
+  border: 1px solid var(--border);
+  border-radius: 28px;
+  background: var(--panel);
+  color: var(--cream);
+  text-align: center;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.5);
+}
+#reward::backdrop { background: rgba(10, 16, 26, 0.72); backdrop-filter: blur(3px); }
+.streak-ring {
+  width: 124px; height: 124px; margin: 0 auto 24px;
+  border: 6px solid var(--seafoam); border-radius: 50%;
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+}
+.streak-ring strong { font-size: 46px; line-height: 1; font-weight: 800; }
+.streak-ring span { margin-top: 4px; font-size: 13px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+#reward h2 { margin: 0 0 8px; font-size: 34px; letter-spacing: -0.01em; }
+.reward-line { margin: 0 0 22px; color: var(--muted); }
+.reward-habits { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-bottom: 26px; }
+.reward-habits li { padding: 6px 14px; border: 1px solid var(--border); border-radius: 999px; background: var(--navy); font-weight: 600; }
+.reward-habits li::before { content: "✓"; margin-right: 8px; color: var(--seafoam); font-weight: 700; }
+.reward-play {
+  display: block; padding: 14px; border-radius: 14px;
+  background: var(--seafoam); color: var(--navy); font-size: 18px; font-weight: 700; text-decoration: none;
+}
+.reward-play::before { content: "▶"; margin-right: 10px; font-size: 0.8em; }
+.reward-note { display: none; margin: 8px 0 0; font-size: 13px; color: var(--muted); }
+#reward form { margin-top: 12px; }
+.reward-back {
+  width: 100%; padding: 12px; border: 2px solid var(--seafoam); border-radius: 14px;
+  background: transparent; color: var(--cream); font-size: 16px; font-weight: 700;
+}
+@media (max-width: 600px), (pointer: coarse) {
+  .reward-note { display: block; }
+}
+@media (max-width: 600px) {
+  #reward { padding: 28px 20px; }
+  #reward h2 { font-size: 28px; }
+}
+
+/* R16: Play stays in the Habits panel while every habit is ticked today */
+.play-link {
+  display: inline-block; margin-top: 12px; padding: 8px 14px; border-radius: 6px;
+  background: var(--seafoam); color: var(--navy); font-weight: 600; text-decoration: none;
+}
+.play-link::before { content: "▶"; margin-right: 8px; font-size: 0.8em; }
+.play-link[hidden] { display: none; }

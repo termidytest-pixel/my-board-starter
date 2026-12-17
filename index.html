@@ -14,14 +14,28 @@
     </header>
 
     <section class="panel">
-      <h2>Tasks</h2>
+      <h2>Tasks <span id="open-count" class="count"></span></h2>
       <form id="add-form" class="add-row">
         <input name="title" placeholder="New task" autocomplete="off">
         <input name="due" type="date">
         <select name="category"></select>
-        <button type="submit">Add task</button>
+        <button type="submit">Add to board</button>
       </form>
       <input id="search" type="search" placeholder="Search tasks">
+      <select id="category-filter" aria-label="Filter by category">
+        <option value="">All categories</option>
+      </select>
+      <label class="sort-by">Sort by
+        <select id="sort-by">
+          <option value="due" selected>Due date</option>
+          <option value="title">Title</option>
+        </select>
+      </label>
+      <label class="import">Import CSV
+        <input id="import-file" type="file" accept=".csv,text/csv">
+      </label>
+      <button id="export-csv" class="export" type="button">Export CSV</button>
+      <p id="import-result" class="hint" role="status"></p>
       <ul id="tasks"></ul>
     </section>
 
@@ -29,8 +43,19 @@
       <h2>Habits</h2>
       <p class="hint">The last 7 days, today on the right.</p>
       <ul id="habits"></ul>
+      <a id="play-habit-hop" class="play-link" href="games/habit-hop/index.html" hidden>Play Habit Hop</a>
     </section>
   </main>
+
+  <dialog id="reward" aria-labelledby="reward-title">
+    <div class="streak-ring"><strong id="reward-streak">0</strong><span id="reward-days">days</span></div>
+    <h2 id="reward-title">All habits done</h2>
+    <p class="reward-line">Every habit ticked. You earned a round.</p>
+    <ul id="reward-habits" class="reward-habits" aria-label="Today's habits"></ul>
+    <a id="reward-play" class="reward-play" href="games/habit-hop/index.html">Play Habit Hop</a>
+    <p class="reward-note">Habit Hop needs a keyboard.</p>
+    <form method="dialog"><button class="reward-back">Back to my board</button></form>
+  </dialog>
   <script src="app.js"></script>
 </body>
 </html>
