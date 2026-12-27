@@ -1,6 +1,6 @@
-# Day 5 — Teaching Claude Your Board: CLAUDE.md, Rules, Memory and the Right Model
+# Section 5: Teaching Claude Your Board: CLAUDE.md, Rules, Memory and the Right Model
 
-## 1-5-2 CLAUDE.md for Your Board: Before and After on the Same Task
+## 5.2 CLAUDE.md for Your Board: Before and After on the Same Task
 
 Before: a fresh session, no CLAUDE.md yet.
 
@@ -45,7 +45,7 @@ Before that: how do I check a change here? Answer in one line.
 Good. Commit it.
 ```
 
-## 1-5-3 A Rule for One Folder and a Memory Claude Wrote: Read Both, Keep the Right One
+## 5.3 A Rule for One Folder and a Memory Claude Wrote: Read Both, Keep the Right One
 
 ```
 Create a rule in .claude/rules/tests.md that applies only to files in tests/: never change a check to make it pass. If a check fails, fix the code or ask me.
@@ -73,7 +73,7 @@ Where did you save that? Show me the file and what it says.
 Keep one place: add it to CLAUDE.md, delete that memory, and commit CLAUDE.md.
 ```
 
-## 1-5-5 Same Board, Two Settings: a Small Fix Fast, a Tricky Bug Stronger, and /usage
+## 5.5 Same Board, Two Settings: a Small Fix Fast, a Tricky Bug Stronger, and /usage
 
 Pick Haiku and Low effort under the message box:
 

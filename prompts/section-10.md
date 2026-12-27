@@ -1,6 +1,6 @@
-# Day 10 — Final Project: Your Feature From Idea to a Measured Release
+# Section 10: Final Project: Your Feature From Idea to a Measured Release
 
-## 1-10-1 Final Project, Part 1: the Idea, Claude's Questions, a Spec With Checks and a Plan
+## 10.1 Final Project, Part 1: the Idea, Claude's Questions, a Spec and a Plan
 
 In a new session, choose Plan under the plus (Permission mode), then:
 
@@ -15,7 +15,7 @@ recommendation. When the plan opens, click Revise:
 Split the work into phases. Phase 1 is only the spec: write this as docs/spec-reward.md with the list of checks, on a new branch, and commit just that file. No code in phase 1.
 ```
 
-## 1-10-2 Part 2: /goal Until the Checks Pass, Then a Human Review Finds What They Missed
+## 10.2 Final Project, Part 2: /goal Until the Checks Pass
 
 ```
 The spec is good. Phase 2 starts with the checks. The tests folder is protected, so write the new R15 to R17 rows for tests/tests.js here in the chat, and tell me where to paste them. I'll paste them myself.
@@ -59,7 +59,7 @@ If Claude asks which findings to fix, say yes to the ones it lists. Then:
 Push the branch and open a pull request for the reward screen. Don't merge it: we release it through a beta first.
 ```
 
-## 1-10-4 Part 3: Release v1.1, Try the Rollback Once and Measure What Changed
+## 10.4 Final Project, Part 3: Put v1.1 at the Beta Address
 
 In a new local session:
 
@@ -97,4 +97,16 @@ By hand I counted 28: a search in VS Code took about 10 seconds, but finding why
 
 ```
 /usage
+```
+
+### Final Project, Part 3: Merge Day
+
+```
+Follow docs/release.md, go back to v1.0 at the main address.
+```
+
+### Final Project, Part 3: One Page of Numbers
+
+```
+Write one page, reports/final.md: the checks on the live site, one number I counted myself next to yours, and the time we both needed. Ask me for any number you can't find.
 ```

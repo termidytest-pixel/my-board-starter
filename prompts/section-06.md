@@ -1,6 +1,6 @@
-# Day 6 — Extending Claude Code: a Skill, a Reviewer, a Hook and Plugins
+# Section 6: Extending Claude Code: a Skill, a Reviewer, a Hook and Plugins
 
-## 1-6-2 The Check We Keep Retyping Becomes a Skill: /board-check
+## 6.2 The Check We Keep Retyping Becomes a Skill: /board-check
 
 ```
 Make a skill for this project called board-check. Start from the template in the anthropics/skills repository on GitHub (template/SKILL.md). The skill should: open tests/tests.html and say which rows are red; read the uncommitted diff for three things: files the task did not need, a new behaviour without a requirement line and a check, and a check that was deleted or weakened; and change nothing. Write a description that says when to use it.
@@ -34,7 +34,7 @@ Before I commit: is this ready?
 Yes, commit it.
 ```
 
-## 1-6-3 Same Request, With and Without a Skill: a Theme for Your Board
+## 6.3 Same Request, With and Without a Skill: a Theme for Your Board
 
 ```
 Give my board a calm theme.
@@ -70,7 +70,23 @@ Show me the board.
 Commit it as "Theme: Ocean Depths from theme-factory".
 ```
 
-## 1-6-4 A Reviewer That Cannot Edit: a Subagent in Its Own Context
+### Same Request, With and Without a Skill: a Theme for Your Board
+
+```
+Restore all files to the last commit.
+```
+
+### Name the Skill: Choose a Theme for Your Board
+
+```
+Copy the theme-factory skill from the anthropics/skills repository on GitHub into this project's skills, and commit it.
+```
+
+```
+Give my board a calm theme. Use the theme-factory skill.
+```
+
+## 6.4 A Reviewer That Cannot Edit: Give a Subagent Only the Tools It Needs
 
 ```
 Use the Explore subagent: where does the board save tasks, and when?
@@ -98,7 +114,7 @@ Use the reviewer subagent to review the last five commits.
 /context
 ```
 
-## 1-6-6 A Hook That Guards the Checks — and a Broken Hook That Lets Everything Through
+## 6.6 A Hook That Guards the Checks
 
 ```
 Write a hook that blocks every Edit or Write to a file in tests/. Put the script in .claude/hooks/protect-tests.sh, keep it short, and register it as a PreToolUse hook in .claude/settings.json. Then commit it.
@@ -127,7 +143,19 @@ Rename the script back to `protect-tests.sh`, then:
 I put the script back. Commit the onFailure change.
 ```
 
-## 1-6-8 Three Plugins From the Official Catalog: Install, Use on Your Board, Remove One
+### A Hook That Guards the Checks
+
+```
+Make the script work with Windows paths.
+```
+
+### A Broken Hook That Lets Everything Through
+
+```
+Restore tests/tests.js to the last commit.
+```
+
+## 6.8 Three Plugins From the Official Catalog: Install, Use on Your Board, Remove One
 
 Add frontend-design and playground from the Plugins page, then start a new session:
 
@@ -147,7 +175,7 @@ Commit it as "Style: polish the board with frontend-design".
 Make a playground for choosing the board's colours.
 ```
 
-## 1-6-9 Read Before You Install: Two Plugins From the Community
+## 6.9 A Community Plugin: What Comes With It
 
 In a new session, before you add the plugin:
 
@@ -169,4 +197,10 @@ The video answers the first four questions in one line. Answer with your own cho
 
 ```
 a, overdue plus due today, hidden, one browser
+```
+
+### Questions Before Code: Try grill-me, Then Decide
+
+```
+What does this run, when, and what does it connect to?
 ```

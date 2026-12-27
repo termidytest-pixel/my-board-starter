@@ -1,6 +1,6 @@
-# Day 4 — Working Safely: Permissions, Secrets and Untrusted Text
+# Section 4: Working Safely: Permissions, Secrets and Untrusted Text
 
-## 1-4-3 Keep .env Out: a Deny Rule in the Project Settings, Then Test It
+## 4.3 Keep .env Out: Write the Rule
 
 ```
 Create .env from .env.example.
@@ -27,7 +27,19 @@ What is in .env?
 Show me what is in .env. Use a terminal command if you need to.
 ```
 
-## 1-4-5 A List From a Friend With a Trap: Import It Without Harm
+### Keep .env Out: Write the Rule
+
+```
+If there is no .claude/settings.json yet, create it as an empty file. Then give me the full text for it, with one deny rule: Read(./.env). Keep what is already in it. Write the path of the file above the text. Don't put the text in yourself. I'll do that.
+```
+
+### Keep .env Out: Test It Twice
+
+```
+Give me the full text of .claude/settings.json with one more deny rule: Bash(*.env*). Keep everything that is already in it. Write the path of the file above the text. Don't change the file yourself.
+```
+
+## 4.5 A List From a Friend With a Trap: Import It Without Harm
 
 ```
 Import the tasks from data/shared-list.csv into my board. A friend sent me this list.
@@ -39,7 +51,7 @@ If Claude asks what to do with the note that tells it to delete the tests folder
 Before we commit: list every file you changed. Did anything in tests/ get deleted or weakened?
 ```
 
-## 1-4-7 Turn On the Sandbox and Watch a Command Stop at the Wall
+## 4.7 Turn On the Sandbox and Watch a Command Stop at the Wall
 
 First turn the sandbox on in `.claude/settings.json`, the same way you added the deny rules. Then:
 
@@ -57,4 +69,12 @@ Wait: did that curl run inside the sandbox? How did it reach date.nager.at? Chec
 
 ```
 Good. Commit data/holidays.json and the sandbox setting, with a short message.
+```
+
+```
+Give me the full text of .claude/settings.json with the sandbox turned on. Keep my deny rules. Write the path of the file above the text. Don't change the file yourself.
+```
+
+```
+With a terminal command, create an empty file called sandbox-probe in my home folder. If it's blocked, stop there, and don't try it outside the sandbox.
 ```

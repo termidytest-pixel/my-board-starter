@@ -1,6 +1,6 @@
-# Day 12 — Beyond Code: Documents, Pictures, Research and Your Apps
+# Section 11: Beyond Code: Documents, Pictures, Research and Your Apps
 
-## 1-12-2 A Folder of Pictures, Sorted by What Is in Them
+## 11.2 A Folder of Pictures, Sorted by What Is in Them
 
 ```
 There are about twenty pictures in inbox/ with names that say nothing. Look at every picture, rename it by what is in it, sort them into folders by kind, and write inbox/index.md with one line per picture. Do not delete anything.
@@ -14,7 +14,7 @@ Let me check your work. Pick three pictures at random and open them in the previ
 All three match. Commit the inbox changes.
 ```
 
-## 1-12-3 A Long PDF In, Tasks on Your Board Out
+## 11.3 A Long PDF In: Every Deadline, With Its Page
 
 ```
 Read docs/home-office-guide.pdf. List every action in it that has a due date, with the page it is on. Then turn them into a CSV my board can import, the same format as the import from day 4, and save it as data/home-office-tasks.csv.
@@ -30,7 +30,23 @@ The video says ten tasks, and Claude corrects it: there are nine. Use your own n
 Both match. Now start the board in the preview pane and import data/home-office-tasks.csv into it, the same way Import CSV does, so I can see the ten tasks on the board. Then commit the CSV.
 ```
 
-## 1-12-4 Research on the Web Into a Table, With a Source for Every Line
+### A Long PDF In: Every Deadline, With Its Page
+
+```
+List the pages with no dated action, too.
+```
+
+```
+Then turn them into a CSV my board can import, the same format as the board's own export, and save it as data/home-office-tasks.csv.
+```
+
+### From the PDF to Your Board: Try the Import First
+
+```
+Put these actions into a CSV file that my board can import: title, due date, category, and a note with the page. Save it in the board's data folder.
+```
+
+## 11.4 Research on the Web Into a Table, With a Source for Every Line
 
 ```
 Research on the web: compare four or five free ways to host a static site like my board, GitHub Pages included. For each one: the price of the free plan, whether I can use my own domain, and the main limits. Put it in docs/hosting-research.md as a table, with a source link for every line. Only use the providers' own pages as sources.
@@ -46,7 +62,11 @@ Let me check two lines myself. Open the source page for the Vercel row in the pr
 Both match. Commit the research doc.
 ```
 
-## 1-12-5 Your Week as Slides and a Whiteboard: /slides and /whiteboard
+```
+Write "not found" where the page doesn't say.
+```
+
+## 11.5 Your Week as Slides: /slides
 
 Type `/slides`, a space, and what the deck is about:
 
@@ -66,7 +86,7 @@ Change the title of slide 5 to: One overdue task first, every morning.
 /whiteboard a diagram of how my board works: index.html, app.js, style.css, the browser's saved data, the tests page, the GitHub repo, GitHub Pages with the main address and /beta/. Arrows for what loads or sends what.
 ```
 
-## 1-12-6 Your Apps in the Same Chat: a Connector to Your Calendar
+## 11.6 Your Apps in the Same Chat: a Connector to Your Calendar
 
 ```
 Which of my connectors can see my calendar, and what can it read and change? Don't change anything yet.
